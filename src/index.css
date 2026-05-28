@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+  }
+}
+
+/* ─── Button Micro-animations ──────────────────────────────────────── */
+button {
+  transition: all 0.2s ease-in-out !important;
+  will-change: transform, box-shadow;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ─── Arc Reactor Intro ─────────────────────────────────────────────── */
+.arc-reactor-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #020617;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.arc-reactor {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 50px rgba(59, 130, 246, 0.4), inset 0 0 50px rgba(59, 130, 246, 0.4);
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.2) 0%, rgba(30, 58, 138, 0.4) 60%, rgba(2, 6, 23, 0.8) 100%);
+  animation: arcPulse 1.5s ease-in-out infinite alternate;
+}
+
+.arc-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(59, 130, 246, 0.8);
+  border-bottom-color: rgba(147, 51, 234, 0.8);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5), inset 0 0 15px rgba(147, 51, 234, 0.5);
+}
+
+.arc-ring-1 {
+  width: 100%; height: 100%;
+  animation: arcSpin 3s linear infinite;
+}
+
+.arc-ring-2 {
+  width: 85%; height: 85%;
+  border-left-color: rgba(59, 130, 246, 0.6);
+  border-right-color: rgba(147, 51, 234, 0.6);
+  animation: arcSpinReverse 2s linear infinite;
+  border-width: 4px;
+}
+
+.arc-ring-3 {
+  width: 70%; height: 70%;
+  border: 1px dashed rgba(59, 130, 246, 0.8);
+  animation: arcSpin 4s linear infinite;
+}
+
+.arc-core {
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(59, 130, 246, 0.8) 40%, rgba(147, 51, 234, 0.6) 80%);
+  border-radius: 50%;
+  box-shadow: 0 0 30px #fff, 0 0 60px rgba(59, 130, 246, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: corePulse 0.5s infinite alternate;
+}
+
+.arc-text {
+  color: #020617;
+  font-weight: 900;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255,255,255,0.9);
+}
+
+/* ─── Arc Reactor Keyframes ─────────────────────────────────────────── */
+@keyframes arcSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes arcSpinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes arcPulse {
+  0% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.3), inset 0 0 30px rgba(59, 130, 246, 0.3); }
+  100% { box-shadow: 0 0 70px rgba(147, 51, 234, 0.7), inset 0 0 70px rgba(147, 51, 234, 0.7); }
+}
+
+@keyframes corePulse {
+  0% { box-shadow: 0 0 20px #fff, 0 0 40px rgba(59, 130, 246, 0.6); transform: scale(0.95); }
+  100% { box-shadow: 0 0 60px #fff, 0 0 100px rgba(147, 51, 234, 1); transform: scale(1.05); }
+}
+
+/* ─── Flash & Fade Overlays ─────────────────────────────────────────── */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: white;
+  z-index: 100;
+  pointer-events: none;
+  animation: whiteFlash 1s ease-out forwards;
+}
+
+@keyframes whiteFlash {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.fade-out {
+  animation: containerFadeOut 0.5s ease-out forwards;
+}
+
+@keyframes containerFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ─── Header Animations ─────────────────────────────────────────────── */
+
+/* Zoom-bounce for the logo container */
+.animate-zoom-bounce {
+  animation: zoomBounce 2s ease-in-out infinite;
+}
+
+@keyframes zoomBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* Slide-in from left for the brand title */
+.animate-slide-in-left {
+  animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-32px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Gold glow pulsing animation for the IIIT Kottayam header title */
+.animate-gold-glow {
+  animation: goldGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+  0% { text-shadow: 0 0 4px rgba(255, 255, 255, 0.1); }
+  100% { text-shadow: 0 0 16px rgba(250, 204, 21, 0.6), 0 0 32px rgba(250, 204, 21, 0.3); }
+}
+
+/* Typewriter caret effect */
+.typewriter-text {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(255,255,255,0.6);
+  width: fit-content;
+  animation: typewriter 1.2s steps(14, end) 0.3s both, blinkCaret 0.75s step-end infinite 1.5s;
+}
+
+@keyframes typewriter {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes blinkCaret {
+  0%, 100% { border-right-color: rgba(255,255,255,0.6); }
+  50% { border-right-color: transparent; }
+}
+
+/* Shimmer text effect for the "Official Secure Ballot" subtitle */
+.shimmer-text {
+  background: linear-gradient(90deg, #64748b 0%, #94a3b8 40%, #e2e8f0 50%, #94a3b8 60%, #64748b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Heartbeat pulse for the logo glow ring */
+.animate-pulse-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); opacity: 0.4; }
+  14% { transform: scale(1.15); opacity: 0.8; }
+  28% { transform: scale(1); opacity: 0.4; }
+  42% { transform: scale(1.1); opacity: 0.7; }
+  70% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.4; }
+}
+
+/* ─── Club Card Glow Colors ─────────────────────────────────────────── */
+.club-glow-wildbeats:hover   { box-shadow: 0 0 25px rgba(239, 68, 68, 0.35) !important; border-color: rgba(239, 68, 68, 0.5) !important; }
+.club-glow-trendles:hover    { box-shadow: 0 0 25px rgba(34, 197, 94, 0.35) !important; border-color: rgba(34, 197, 94, 0.5) !important; }
+.club-glow-betalabs:hover    { box-shadow: 0 0 25px rgba(168, 85, 247, 0.35) !important; border-color: rgba(168, 85, 247, 0.5) !important; }
+.club-glow-sportec:hover     { box-shadow: 0 0 25px rgba(251, 146, 60, 0.35) !important; border-color: rgba(251, 146, 60, 0.5) !important; }
+.club-glow-mindquest:hover   { box-shadow: 0 0 25px rgba(20, 184, 166, 0.35) !important; border-color: rgba(20, 184, 166, 0.5) !important; }
+.club-glow-gdsc:hover        { box-shadow: 0 0 25px rgba(59, 130, 246, 0.35) !important; border-color: rgba(59, 130, 246, 0.5) !important; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.4); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.7); }
